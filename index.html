@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastel Orchard: The Perfect Apple Search</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Thay đổi sang tông Pastel Pink */
+            --grad-pink-bg: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            --grad-pink-main: linear-gradient(135deg, #fff5f5 0%, #ffd1d1 100%);
+            --grad-header: linear-gradient(to right, #ff9a9e 0%, #fecfef 100%);
+            --accent-rose: #ff7675;
+            --text-dark: #4a4a4a;
+            --white-glass: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--grad-pink-bg);
+            background-attachment: fixed;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-dark);
+        }
+
+        header {
+            background: var(--grad-header);
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(255, 118, 117, 0.2);
+            border-bottom: 5px solid white;
+        }
+
+        header h1 {
+            margin: 0;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .main-content {
+            display: flex;
+            flex: 1;
+            gap: 20px;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .glass-panel {
+            flex: 1;
+            background: var(--white-glass);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            border: 4px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 12px 25px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: white;
+            border-bottom: 3px solid white;
+        }
+
+        .scroll-area {
+            padding: 25px;
+            overflow-y: auto;
+            flex: 1;
+            line-height: 1.7;
+        }
+
+        /* Reading Style */
+        .p-badge {
+            background: white;
+            padding: 2px 10px;
+            border-radius: 12px;
+            color: var(--accent-rose);
+            font-weight: bold;
+            margin-right: 10px;
+            border: 2px solid var(--accent-rose);
+        }
+
+        /* Question Style */
+        .q-section { margin-bottom: 25px; }
+        .q-title { color: #d63031; font-weight: 700; margin-bottom: 10px; display: block; border-left: 5px solid var(--accent-rose); padding-left: 10px; }
+        
+        .q-item {
+            background: #fffafa;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            border-left: 8px solid #fab1a0;
+            transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        select, input[type="text"] {
+            border: 2px solid #ffe4e4;
+            border-radius: 10px;
+            padding: 6px;
+            font-family: 'Quicksand', sans-serif;
+            outline: none;
+            background: white;
+        }
+
+        #score-board {
+            display: none;
+            background: var(--grad-pink-main);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 3px solid white;
+            animation: bounceIn 0.8s;
+        }
+
+        .score-num { font-size: 2.5rem; font-weight: bold; color: var(--accent-rose); }
+        .score-text { font-size: 1.2rem; font-weight: 600; }
+
+        .btn-check {
+            background: var(--grad-header);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 118, 117, 0.3);
+            display: block;
+            margin: 10px auto;
+            transition: 0.3s;
+        }
+
+        .btn-check:hover { transform: scale(1.05); opacity: 0.9; }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            display: none;
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.9);
+            border: 1px solid #ffd1d1;
+        }
+        .lang-vi { display: block; margin-top: 5px; color: #777; font-style: italic; border-top: 1px solid #eee; padding-top: 5px; }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🍎 The Perfect Apple Search 🌸</h1>
+</header>
+
+<div class="main-content">
+    <div class="glass-panel">
+        <div class="panel-header" style="background: #ff9a9e;">Reading Passage</div>
+        <div class="scroll-area">
+            <p><span class="p-badge">A</span> For decades, the apple industry has been driven by a single goal: creating the perfect fruit. But "perfection" is a moving target. In the 1980s, the Red Delicious dominated the market. It was deep red, heart-shaped, and had a long shelf life—ideal for supermarkets. However, consumers eventually complained that it tasted like "cardboard." The industry realized that appearance alone wasn't enough; they had to rediscover flavor.</p>
+            <p><span class="p-badge">B</span> This led to a global race to develop new varieties. In Washington State, researchers spend years cross-breeding thousands of apple trees. They aren't just looking for sweetness; they want a specific "crunch" factor. Scientists use advanced tools to measure the pressure required to bite into an apple, as the sound and texture of the fruit are as important as the taste.</p>
+            <p><span class="p-badge">C</span> One of the most successful results of this research is the Honeycrisp. Developed at the University of Minnesota, it was a biological breakthrough. Unlike traditional apples, its cells are twice as large, which means when you bite into it, the cells burst, releasing a massive amount of juice. It changed the industry’s economic model, proving that consumers were willing to pay three times more for a premium eating experience.</p>
+            <p><span class="p-badge">D</span> However, the search for perfection comes with risks. As the world moves toward a few "super-varieties," genetic diversity is shrinking. Old, heirloom varieties—those grown for centuries—are disappearing. If a single disease were to strike these genetically similar modern orchards, the results could be catastrophic for the global food supply.</p>
+        </div>
+    </div>
+
+    <div class="glass-panel">
+        <div class="panel-header" style="background: #fecfef; color: #ff7675;">Interactive Quiz</div>
+        <div class="scroll-area">
+            
+            <div id="score-board">
+                <div class="score-text">Your Score:</div>
+                <div class="score-num" id="final-score">0/7</div>
+                <div class="score-text" id="final-percent">0%</div>
+            </div>
+
+            <div class="q-section">
+                <span class="q-title">Questions 1-4: Matching Information</span>
+                <p style="font-size: 0.9rem; margin-bottom: 10px;">Which paragraph (A-D) contains the following information?</p>
+                
+                <div class="q-item" id="q1-box">
+                    1. A physical characteristic that makes an apple juicy. 
+                    <select id="q1"><option value="">?</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+                    <div id="fb1" class="feedback"></div>
+                </div>
+                
+                <div class="q-item" id="q2-box">
+                    2. Dangers of focusing on only a few types of crops. 
+                    <select id="q2"><option value="">?</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+                    <div id="fb2" class="feedback"></div>
+                </div>
+
+                <div class="q-item" id="q3-box">
+                    3. A fruit successful visually but failed in taste. 
+                    <select id="q3"><option value="">?</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+                    <div id="fb3" class="feedback"></div>
+                </div>
+
+                <div class="q-item" id="q4-box">
+                    4. Specialized equipment to test physical properties. 
+                    <select id="q4"><option value="">?</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+                    <div id="fb4" class="feedback"></div>
+                </div>
+            </div>
+
+            <div class="q-section">
+                <span class="q-title">Questions 5-7: Sentence Completion</span>
+                <p style="font-size: 0.9rem; margin-bottom: 10px;">NO MORE THAN TWO WORDS from the passage.</p>
+                
+                <div class="q-item" id="q5-box">
+                    5. Red Delicious was popular due to its <input type="text" id="q5" style="width: 120px;">.
+                    <div id="fb5" class="feedback"></div>
+                </div>
+                
+                <div class="q-item" id="q6-box">
+                    6. The Honeycrisp was a <input type="text" id="q6" style="width: 180px;">.
+                    <div id="fb6" class="feedback"></div>
+                </div>
+
+                <div class="q-item" id="q7-box">
+                    7. Loss of <input type="text" id="q7" style="width: 150px;"> is a threat.
+                    <div id="fb7" class="feedback"></div>
+                </div>
+            </div>
+
+            <button class="btn-check" onclick="checkAll()">Check Results 🎯</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function checkAll() {
+        const answers = {
+            q1: "C", q2: "D", q3: "A", q4: "B",
+            q5: "shelf life", q6: "biological breakthrough", q7: "genetic diversity"
+        };
+
+        const exps = {
+            q1: "Para C: Cells burst, releasing juice. <span class='lang-vi'>Đoạn C: Tế bào vỡ ra giải phóng nước ép.</span>",
+            q2: "Para D: Catastrophic for global food supply. <span class='lang-vi'>Đoạn D: Thảm họa cho nguồn cung thực phẩm.</span>",
+            q3: "Para A: Red Delicious tasted like cardboard. <span class='lang-vi'>Đoạn A: Vị nhạt như bìa các tông.</span>",
+            q4: "Para B: Advanced tools to measure pressure. <span class='lang-vi'>Đoạn B: Công cụ tiên tiến đo áp lực.</span>",
+            q5: "Text: 'long shelf life'. <span class='lang-vi'>Văn bản: 'thời gian bảo quản dài'.</span>",
+            q6: "Text: 'biological breakthrough'. <span class='lang-vi'>Văn bản: 'đột phá sinh học'.</span>",
+            q7: "Text: 'genetic diversity'. <span class='lang-vi'>Văn bản: 'đa dạng di truyền'.</span>"
+        };
+
+        let correctCount = 0;
+        for (let i = 1; i <= 7; i++) {
+            let userVal = document.getElementById('q' + i).value.trim().toLowerCase();
+            let box = document.getElementById('q' + i + '-box');
+            let fb = document.getElementById('fb' + i);
+            fb.style.display = "block";
+            fb.innerHTML = exps['q' + i];
+
+            if (userVal === answers['q' + i].toLowerCase()) {
+                box.style.background = "#e3f9e5";
+                box.style.borderLeftColor = "#2ecc71";
+                correctCount++;
+            } else {
+                box.style.background = "#fff0f0";
+                box.style.borderLeftColor = "#ff7675";
+            }
+        }
+
+        document.getElementById('score-board').style.display = "block";
+        document.getElementById('final-score').innerText = correctCount + "/7";
+        document.getElementById('final-percent').innerText = Math.round((correctCount / 7) * 100) + "%";
+        document.querySelector('.glass-panel:nth-child(2) .scroll-area').scrollTop = 0;
+    }
+</script>
+</body>
+</html>
