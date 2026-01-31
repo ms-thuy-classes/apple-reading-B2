@@ -7,7 +7,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Thay đổi sang tông Pastel Pink */
             --grad-pink-bg: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
             --grad-pink-main: linear-gradient(135deg, #fff5f5 0%, #ffd1d1 100%);
             --grad-header: linear-gradient(to right, #ff9a9e 0%, #fecfef 100%);
@@ -21,7 +20,7 @@
             background: var(--grad-pink-bg);
             background-attachment: fixed;
             margin: 0;
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             color: var(--text-dark);
@@ -33,87 +32,112 @@
             text-align: center;
             box-shadow: 0 4px 15px rgba(255, 118, 117, 0.2);
             border-bottom: 5px solid white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         header h1 {
             margin: 0;
             color: white;
+            font-size: 1.5rem;
             text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
         }
 
         .main-content {
             display: flex;
-            flex: 1;
+            flex-direction: column; /* Mặc định dọc cho mobile */
             gap: 20px;
-            padding: 20px;
-            overflow: hidden;
+            padding: 15px;
+            flex: 1;
+        }
+
+        /* Khi màn hình lớn hơn 768px (Máy tính) */
+        @media (min-width: 768px) {
+            .main-content {
+                flex-direction: row; /* Chuyển sang ngang cho PC */
+                height: calc(100vh - 80px); /* Cố định chiều cao tránh scroll cả trang */
+                overflow: hidden;
+            }
+            header h1 { font-size: 2rem; }
         }
 
         .glass-panel {
             flex: 1;
             background: var(--white-glass);
             backdrop-filter: blur(10px);
-            border-radius: 30px;
+            border-radius: 25px;
             border: 4px solid white;
             box-shadow: 0 10px 30px rgba(0,0,0,0.05);
             display: flex;
             flex-direction: column;
-            overflow: hidden;
+            max-height: 80vh; /* Giới hạn chiều cao trên mobile để không quá dài */
+        }
+
+        @media (min-width: 768px) {
+            .glass-panel { max-height: none; }
         }
 
         .panel-header {
-            padding: 12px 25px;
+            padding: 12px 20px;
             font-weight: bold;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             color: white;
             border-bottom: 3px solid white;
         }
 
         .scroll-area {
-            padding: 25px;
+            padding: 20px;
             overflow-y: auto;
             flex: 1;
-            line-height: 1.7;
+            line-height: 1.6;
+            -webkit-overflow-scrolling: touch; /* Mượt hơn trên iPhone */
         }
 
-        /* Reading Style */
         .p-badge {
             background: white;
-            padding: 2px 10px;
-            border-radius: 12px;
+            padding: 2px 8px;
+            border-radius: 10px;
             color: var(--accent-rose);
             font-weight: bold;
-            margin-right: 10px;
+            margin-right: 8px;
             border: 2px solid var(--accent-rose);
+            font-size: 0.9rem;
         }
 
-        /* Question Style */
-        .q-section { margin-bottom: 25px; }
-        .q-title { color: #d63031; font-weight: 700; margin-bottom: 10px; display: block; border-left: 5px solid var(--accent-rose); padding-left: 10px; }
+        .q-section { margin-bottom: 20px; }
+        .q-title { color: #d63031; font-weight: 700; margin-bottom: 10px; display: block; border-left: 5px solid var(--accent-rose); padding-left: 10px; font-size: 1rem; }
         
         .q-item {
             background: #fffafa;
-            padding: 15px;
+            padding: 12px;
             border-radius: 15px;
             margin-bottom: 12px;
-            border-left: 8px solid #fab1a0;
-            transition: 0.3s;
+            border-left: 6px solid #fab1a0;
             box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            font-size: 0.95rem;
         }
 
         select, input[type="text"] {
             border: 2px solid #ffe4e4;
             border-radius: 10px;
-            padding: 6px;
+            padding: 8px;
             font-family: 'Quicksand', sans-serif;
             outline: none;
             background: white;
+            width: 100%; /* Full width trên mobile */
+            box-sizing: border-box;
+            margin-top: 8px;
+        }
+
+        @media (min-width: 480px) {
+            select, input[type="text"] { width: auto; margin-top: 0; }
         }
 
         #score-board {
             display: none;
             background: var(--grad-pink-main);
-            padding: 20px;
+            padding: 15px;
             border-radius: 20px;
             text-align: center;
             margin-bottom: 20px;
@@ -121,41 +145,37 @@
             animation: bounceIn 0.8s;
         }
 
-        .score-num { font-size: 2.5rem; font-weight: bold; color: var(--accent-rose); }
-        .score-text { font-size: 1.2rem; font-weight: 600; }
+        .score-num { font-size: 2rem; font-weight: bold; color: var(--accent-rose); }
 
         .btn-check {
             background: var(--grad-header);
             border: none;
-            padding: 15px 40px;
+            padding: 15px 30px;
             border-radius: 50px;
             font-weight: bold;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             color: white;
             cursor: pointer;
             box-shadow: 0 5px 15px rgba(255, 118, 117, 0.3);
             display: block;
             margin: 10px auto;
-            transition: 0.3s;
+            width: 100%;
+            max-width: 250px;
         }
-
-        .btn-check:hover { transform: scale(1.05); opacity: 0.9; }
 
         .feedback {
             margin-top: 10px;
             padding: 10px;
             border-radius: 10px;
             display: none;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             background: rgba(255,255,255,0.9);
             border: 1px solid #ffd1d1;
         }
-        .lang-vi { display: block; margin-top: 5px; color: #777; font-style: italic; border-top: 1px solid #eee; padding-top: 5px; }
 
         @keyframes bounceIn {
-            0% { transform: scale(0.3); opacity: 0; }
-            50% { transform: scale(1.05); opacity: 1; }
-            100% { transform: scale(1); }
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
         }
     </style>
 </head>
@@ -183,12 +203,11 @@
             <div id="score-board">
                 <div class="score-text">Your Score:</div>
                 <div class="score-num" id="final-score">0/7</div>
-                <div class="score-text" id="final-percent">0%</div>
+                <div id="final-percent">0%</div>
             </div>
 
             <div class="q-section">
-                <span class="q-title">Questions 1-4: Matching Information</span>
-                <p style="font-size: 0.9rem; margin-bottom: 10px;">Which paragraph (A-D) contains the following information?</p>
+                <span class="q-title">Part 1: Matching Information</span>
                 
                 <div class="q-item" id="q1-box">
                     1. A physical characteristic that makes an apple juicy. 
@@ -216,21 +235,20 @@
             </div>
 
             <div class="q-section">
-                <span class="q-title">Questions 5-7: Sentence Completion</span>
-                <p style="font-size: 0.9rem; margin-bottom: 10px;">NO MORE THAN TWO WORDS from the passage.</p>
+                <span class="q-title">Part 2: Sentence Completion</span>
                 
                 <div class="q-item" id="q5-box">
-                    5. Red Delicious was popular due to its <input type="text" id="q5" style="width: 120px;">.
+                    5. Red Delicious was popular due to its <input type="text" id="q5" placeholder="Your answer...">
                     <div id="fb5" class="feedback"></div>
                 </div>
                 
                 <div class="q-item" id="q6-box">
-                    6. The Honeycrisp was a <input type="text" id="q6" style="width: 180px;">.
+                    6. The Honeycrisp was a <input type="text" id="q6" placeholder="Your answer...">
                     <div id="fb6" class="feedback"></div>
                 </div>
 
                 <div class="q-item" id="q7-box">
-                    7. Loss of <input type="text" id="q7" style="width: 150px;"> is a threat.
+                    7. Loss of <input type="text" id="q7" placeholder="Your answer..."> is a threat.
                     <div id="fb7" class="feedback"></div>
                 </div>
             </div>
@@ -278,7 +296,9 @@
         document.getElementById('score-board').style.display = "block";
         document.getElementById('final-score').innerText = correctCount + "/7";
         document.getElementById('final-percent').innerText = Math.round((correctCount / 7) * 100) + "%";
-        document.querySelector('.glass-panel:nth-child(2) .scroll-area').scrollTop = 0;
+        
+        // Cuộn lên bảng điểm trên Mobile
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 </script>
 </body>
